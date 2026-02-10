@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>maruのポジティブ占い</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>今日の運勢＆アクション</h1>
+        <p>名前を入力してボタンを押してね！</p>
+        
+        <input type="text" id="userName" placeholder="名前を入れてね">
+        <button id="assessmentBtn">診断する</button>
+
+        <div id="result-area" class="hidden">
+            <h2 id="result-title"></h2>
+            <p id="result-text"></p>
+            <div id="lucky-item"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+body {
+    background-color: #f0f8ff; /* 爽やかな色 */
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    text-align: center;
+    color: #333;
+    margin-top: 50px;
+}
+
+.container {
+    background-color: white;
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 70%;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #45a049;
+    transform: scale(1.05); /* ホバー時に少し大きくなる動き */
+}
+
+/* 結果表示エリアのアニメーション用 */
+.hidden {
+    display: none;
+}
+
+.fade-in {
+    display: block;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#lucky-item {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #e67e22;
+}
+const assessmentBtn = document.getElementById('assessmentBtn');
+const userNameInput = document.getElementById('userName');
+const resultArea = document.getElementById('result-area');
+const resultTitle = document.getElementById('result-title');
+const resultText = document.getElementById('result-text');
+const luckyItemDisplay = document.getElementById('lucky-item');
+
+// 診断結果のリスト（ここを変えるとオリジナリティが出ます！）
+const answers = [
+    "今日は絶好調な一日になりそう！新しいことに挑戦すると吉。",
+    "少し疲れが出ているかも？好きな音楽を聴いてリラックスしよう。",
+    "意外な発見がある日。いつもと違う道を通ってみるといいことがありそう。",
+    "勉強や作業がはかどる日！今のうちに課題を片付けるのがおすすめ。",
+    "ラッキーなハプニングの予感。笑顔で過ごせば運気アップ！"
+];
+
+// ラッキーアイテムのリスト
+const luckyItems = [
+    "温かいコーヒー",
+    "お気に入りのTシャツ",
+    "映画",
+    "チョコレート",
+    "散歩"
+];
+
+assessmentBtn.onclick = function() {
+    const userName = userNameInput.value;
+    
+    // 名前が空欄の場合のガード処理
+    if (userName.length === 0) {
+        alert("名前を入力してね！");
+        return;
+    }
+
+    // ランダムに結果を選ぶ
+    const randomAnswer = answers[Math.floor(Math.random() * answers.length)];
+    const randomItem = luckyItems[Math.floor(Math.random() * luckyItems.length)];
+
+    // 結果を表示する
+    resultTitle.innerText = `${userName}さんの今日の運勢`;
+    resultText.innerText = randomAnswer;
+    luckyItemDisplay.innerText = `★ラッキーアクション：${randomItem}`;
+
+    // クラスを付け替えてアニメーションさせる（一度消して再表示）
+    resultArea.classList.remove('fade-in');
+    void resultArea.offsetWidth; // リフロー（再描画）を強制するテクニック
+    resultArea.classList.add('fade-in');
+};
